@@ -1,0 +1,829 @@
+/* ========================================
+   WERWOLF & HUMAN DESIGN - STYLES
+   ======================================== */
+
+:root {
+    /* Farben */
+    --bg-dark: #0f0f1a;
+    --bg-card: #1a1a2e;
+    --bg-card-hover: #252542;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0b0;
+    --text-muted: #606070;
+    
+    --accent-red: #ff6b6b;
+    --accent-red-hover: #ff5252;
+    --accent-green: #4ade80;
+    --accent-green-hover: #22c55e;
+    --accent-blue: #60a5fa;
+    --accent-blue-hover: #3b82f6;
+    --accent-yellow: #fbbf24;
+    --accent-purple: #a78bfa;
+    
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --success: #10b981;
+    
+    /* Schatten */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+    
+    /* Radien */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    
+    /* Übergänge */
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.header {
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 64px;
+    margin-bottom: 10px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.header h1 {
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--accent-red), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   KARTEN
+   ======================================== */
+
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+}
+
+.card.highlight {
+    border: 2px solid var(--accent-purple);
+}
+
+.card.error-card {
+    border: 2px solid var(--danger);
+    text-align: center;
+}
+
+.card.success-card {
+    border: 2px solid var(--success);
+    text-align: center;
+}
+
+.card.warning-card {
+    border: 2px solid var(--warning);
+    text-align: center;
+}
+
+/* ========================================
+   FORMULARE
+   ======================================== */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg-dark);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+    color: white;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 4px 15px rgba(167, 139, 250, 0.4);
+}
+
+.btn-secondary {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    border: 2px solid var(--text-muted);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-purple);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--accent-green), var(--success));
+    color: white;
+}
+
+.btn-success:hover {
+    box-shadow: 0 4px 15px rgba(74, 222, 128, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--accent-red), var(--danger));
+    color: white;
+}
+
+.btn-danger:hover {
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-large {
+    width: 100%;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   SPIEL-CODE & LINKS
+   ======================================== */
+
+.game-code, .game-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.game-code .code, .game-info .code {
+    font-family: 'Courier New', monospace;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--accent-yellow);
+    letter-spacing: 4px;
+}
+
+.join-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.join-link input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    background: var(--bg-dark);
+    border: 1px solid var(--text-muted);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   PHASE-ANZEIGE
+   ======================================== */
+
+.phase-card {
+    text-align: center;
+}
+
+.phase-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.phase-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.phase-badge.lobby { background: var(--accent-blue); }
+.phase-badge.night { background: var(--accent-purple); }
+.phase-badge.day_discussion { background: var(--accent-yellow); color: #000; }
+.phase-badge.day_voting { background: var(--accent-red); }
+.phase-badge.game_over { background: var(--text-muted); }
+
+.round-badge {
+    background: var(--bg-dark);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.phase-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.phase-instruction {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-top: 10px;
+}
+
+/* ========================================
+   SPIELER-LISTEN
+   ======================================== */
+
+.player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bg-dark);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+}
+
+.player-item:hover {
+    background: var(--bg-card-hover);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.player-name {
+    font-weight: 600;
+}
+
+.player-type {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.player-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.status-dot.online { background: var(--success); }
+.status-dot.offline { background: var(--text-muted); }
+.status-dot.dead { background: var(--danger); }
+
+.player-badges {
+    display: flex;
+    gap: 6px;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge.werewolf { background: var(--danger); }
+.badge.voted { background: var(--accent-blue); }
+.badge.eliminated { background: var(--text-muted); }
+
+/* ========================================
+   SPIELER-GRID (für Auswahl)
+   ======================================== */
+
+.player-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.player-card {
+    background: var(--bg-dark);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.player-card:hover {
+    border-color: var(--accent-purple);
+    transform: translateY(-2px);
+}
+
+.player-card.selected {
+    border-color: var(--accent-red);
+    background: rgba(255, 107, 107, 0.1);
+}
+
+.player-card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.player-card .avatar {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.player-card .name {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.player-card .type {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ========================================
+   ABSTIMMUNG
+   ======================================== */
+
+.voting-grid .player-card {
+    position: relative;
+}
+
+.vote-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--accent-red);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.vote-results {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vote-bar {
+    background: var(--bg-dark);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+}
+
+.vote-bar-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.vote-bar-name {
+    font-weight: 600;
+}
+
+.vote-bar-count {
+    color: var(--accent-red);
+    font-weight: bold;
+}
+
+.vote-bar-fill {
+    height: 8px;
+    background: var(--bg-card);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.vote-bar-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-red), var(--accent-purple));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.vote-bar-voters {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.vote-status {
+    text-align: center;
+    padding: 10px;
+    background: var(--bg-dark);
+    border-radius: var(--radius-sm);
+    margin-top: 15px;
+}
+
+/* ========================================
+   ROLLEN-KARTE
+   ======================================== */
+
+.role-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.role-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.role-card.werewolf {
+    border: 2px solid var(--accent-red);
+    background: linear-gradient(135deg, var(--bg-card), rgba(255, 107, 107, 0.1));
+}
+
+.role-card.villager {
+    border: 2px solid var(--accent-green);
+    background: linear-gradient(135deg, var(--bg-card), rgba(74, 222, 128, 0.1));
+}
+
+/* ========================================
+   NACHT-ANIMATION
+   ======================================== */
+
+.night-animation {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.night-animation .moon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.night-animation .hint {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* ========================================
+   ELIMINIERT & GAME OVER
+   ======================================== */
+
+.eliminated-card {
+    text-align: center;
+    border: 2px solid var(--danger);
+    background: linear-gradient(135deg, var(--bg-card), rgba(239, 68, 68, 0.1));
+}
+
+.eliminated-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.gameover-card {
+    text-align: center;
+    padding: 40px;
+}
+
+.gameover-card h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.gameover-card.werewolf-win {
+    border: 2px solid var(--accent-red);
+}
+
+.gameover-card.village-win {
+    border: 2px solid var(--accent-green);
+}
+
+.final-roles {
+    margin-top: 20px;
+    text-align: left;
+}
+
+/* ========================================
+   GEFAHRENZONE
+   ======================================== */
+
+.danger-zone {
+    border: 1px solid var(--danger);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.danger-zone h3 {
+    color: var(--danger);
+}
+
+/* ========================================
+   LOADING & ERFOLG
+   ======================================== */
+
+.loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--bg-dark);
+    border-top-color: var(--accent-purple);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.success-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.waiting-animation {
+    margin-top: 20px;
+    color: var(--text-muted);
+}
+
+.waiting-animation span:first-child {
+    display: inline-block;
+    animation: pulse 1.5s infinite;
+}
+
+/* ========================================
+   TOAST NOTIFICATIONS
+   ======================================== */
+
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: slideIn 0.3s ease;
+    max-width: 350px;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--danger); }
+.toast.info { border-left: 4px solid var(--accent-blue); }
+.toast.warning { border-left: 4px solid var(--warning); }
+
+.toast-icon {
+    font-size: 1.3rem;
+}
+
+.toast-message {
+    flex: 1;
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* ========================================
+   UTILITIES
+   ======================================== */
+
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.hint {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .game-code .code {
+        font-size: 1.5rem;
+    }
+    
+    .phase-controls {
+        flex-direction: column;
+    }
+    
+    .phase-controls .btn {
+        width: 100%;
+    }
+    
+    .player-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

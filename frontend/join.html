@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐺 Werwolf - Anmeldung</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🐺</div>
+            <h1>Werwolf & Human Design</h1>
+            <p class="subtitle">Spielanmeldung</p>
+        </header>
+
+        <!-- Spiel nicht gefunden -->
+        <section id="not-found-section" class="hidden">
+            <div class="card error-card">
+                <h2>❌ Spiel nicht gefunden</h2>
+                <p>Der Spiel-Code ist ungültig oder das Spiel existiert nicht mehr.</p>
+                <p>Bitte frage den Spielleiter nach einem neuen Link.</p>
+            </div>
+        </section>
+
+        <!-- Anmeldeformular -->
+        <section id="register-section" class="card">
+            <h2>Für Spiel anmelden</h2>
+            <div class="game-info">
+                <span class="label">Spiel-Code:</span>
+                <span id="game-code" class="code">------</span>
+            </div>
+            
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="player-name">Dein Name</label>
+                    <input type="text" id="player-name" required placeholder="z.B. Anna">
+                </div>
+                
+                <div class="form-group">
+                    <label for="player-email">Deine Email</label>
+                    <input type="email" id="player-email" required placeholder="anna@beispiel.de">
+                    <small>Du erhältst einen Login-Link per Email</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hd-type">Dein Human Design Typ</label>
+                    <select id="hd-type" required>
+                        <option value="">-- Bitte wählen --</option>
+                        <option value="Manifestor">Manifestor</option>
+                        <option value="Generator">Generator</option>
+                        <option value="Manifestierender Generator">Manifestierender Generator</option>
+                        <option value="Projektor">Projektor</option>
+                        <option value="Reflektor">Reflektor</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-large">
+                    ✅ Anmelden
+                </button>
+            </form>
+        </section>
+
+        <!-- Erfolg -->
+        <section id="success-section" class="hidden">
+            <div class="card success-card">
+                <div class="success-icon">✉️</div>
+                <h2>Anmeldung erfolgreich!</h2>
+                <p>Du erhältst in Kürze eine Email mit deinem persönlichen Login-Link.</p>
+                <p class="hint">Überprüfe auch deinen Spam-Ordner!</p>
+                <div class="waiting-animation">
+                    <span>⏳</span>
+                    <span>Warte auf Login-Email vom Spielleiter...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spiel bereits gestartet -->
+        <section id="started-section" class="hidden">
+            <div class="card warning-card">
+                <h2>⚠️ Spiel bereits gestartet</h2>
+                <p>Dieses Spiel hat bereits begonnen. Du kannst dich nicht mehr anmelden.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/join.js"></script>
+</body>
+</html>

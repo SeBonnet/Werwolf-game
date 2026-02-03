@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐺 Werwolf - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🐺</div>
+            <h1>Werwolf & Human Design</h1>
+            <p class="subtitle" id="welcome-text">Willkommen!</p>
+        </header>
+
+        <!-- Login lädt -->
+        <section id="loading-section" class="card">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Verbinde mit Spiel...</p>
+            </div>
+        </section>
+
+        <!-- Login Fehler -->
+        <section id="error-section" class="hidden">
+            <div class="card error-card">
+                <h2>❌ Login fehlgeschlagen</h2>
+                <p id="error-message">Der Login-Link ist ungültig oder abgelaufen.</p>
+                <p>Bitte frage den Spielleiter nach einem neuen Link.</p>
+            </div>
+        </section>
+
+        <!-- Spiel-Interface -->
+        <section id="game-section" class="hidden">
+            <!-- Rollen-Karte -->
+            <div id="role-card" class="card role-card">
+                <div id="role-icon" class="role-icon">🧑‍🌾</div>
+                <h2 id="role-title">Deine Rolle</h2>
+                <p id="role-description">Du bist ein friedlicher Dorfbewohner.</p>
+            </div>
+
+            <!-- Phase-Info -->
+            <div class="card phase-card player-phase">
+                <div class="phase-indicator">
+                    <span class="phase-label">Phase:</span>
+                    <span id="current-phase" class="phase-badge">Lobby</span>
+                    <span id="round-number" class="round-badge hidden">Runde 1</span>
+                </div>
+                <p id="phase-instruction" class="phase-instruction">
+                    Warte auf weitere Spieler...
+                </p>
+            </div>
+
+            <!-- Lobby-Wartebereich -->
+            <div id="lobby-section" class="card">
+                <h3>🎮 Warteraum</h3>
+                <p>Das Spiel beginnt, sobald der Spielleiter startet.</p>
+                <div id="lobby-players" class="player-grid">
+                    <!-- Spieler werden hier angezeigt -->
+                </div>
+            </div>
+
+            <!-- Nacht-Phase (Werwolf) -->
+            <div id="werewolf-action" class="card hidden">
+                <h3>🌙 Die Nacht bricht an...</h3>
+                <p>Wähle dein Opfer:</p>
+                <div id="werewolf-targets" class="player-grid">
+                    <!-- Ziele werden hier angezeigt -->
+                </div>
+                <p id="werewolf-selected" class="selection-info hidden">
+                    Ausgewählt: <span></span>
+                </p>
+            </div>
+
+            <!-- Nacht-Phase (Dorfbewohner) -->
+            <div id="villager-night" class="card hidden">
+                <h3>🌙 Die Nacht bricht an...</h3>
+                <div class="night-animation">
+                    <span class="moon">🌙</span>
+                    <p>Schließe deine Augen...</p>
+                    <p class="hint">Der Werwolf ist unterwegs.</p>
+                </div>
+            </div>
+
+            <!-- Tag-Phase: Diskussion -->
+            <div id="discussion-section" class="card hidden">
+                <h3>☀️ Der Tag bricht an</h3>
+                <div id="night-result" class="night-result hidden">
+                    <p>In der Nacht wurde <strong id="victim-name"></strong> vom Werwolf getötet!</p>
+                </div>
+                <p>Diskutiert, wer der Werwolf sein könnte...</p>
+                <div id="alive-players" class="player-grid">
+                    <!-- Lebende Spieler -->
+                </div>
+            </div>
+
+            <!-- Tag-Phase: Abstimmung -->
+            <div id="voting-section" class="card hidden">
+                <h3>🗳️ Abstimmung</h3>
+                <p>Wähle, wer eliminiert werden soll:</p>
+                <div id="vote-targets" class="player-grid voting-grid">
+                    <!-- Abstimmungsziele -->
+                </div>
+                <p id="vote-status" class="vote-status">
+                    Du hast noch nicht abgestimmt.
+                </p>
+            </div>
+
+            <!-- Abstimmungsergebnis -->
+            <div id="vote-result-section" class="card hidden">
+                <h3>📊 Abstimmungsergebnis</h3>
+                <div id="vote-results" class="vote-results">
+                    <!-- Ergebnisse -->
+                </div>
+            </div>
+
+            <!-- Eliminiert -->
+            <div id="eliminated-section" class="card hidden eliminated-card">
+                <div class="eliminated-icon">💀</div>
+                <h2>Du wurdest eliminiert!</h2>
+                <p>Du kannst das Spiel weiter beobachten, aber nicht mehr teilnehmen.</p>
+            </div>
+
+            <!-- Game Over -->
+            <div id="gameover-section" class="card hidden gameover-card">
+                <h2 id="winner-title">Spiel beendet!</h2>
+                <p id="winner-message"></p>
+                <div id="final-roles" class="final-roles">
+                    <!-- Alle Rollen werden enthüllt -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

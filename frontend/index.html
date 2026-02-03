@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐺 Werwolf & Human Design - Spielleiter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">🐺</div>
+            <h1>Werwolf & Human Design</h1>
+            <p class="subtitle">Spielleiter-Konsole</p>
+        </header>
+
+        <!-- Spiel erstellen (Start-Ansicht) -->
+        <section id="create-section" class="card">
+            <h2>Neues Spiel erstellen</h2>
+            <form id="create-form">
+                <div class="form-group">
+                    <label for="host-name">Dein Name (Spielleiter)</label>
+                    <input type="text" id="host-name" required placeholder="z.B. Max">
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">
+                    🎮 Spiel erstellen
+                </button>
+            </form>
+        </section>
+
+        <!-- Spiel-Dashboard (nach Erstellung) -->
+        <section id="dashboard-section" class="hidden">
+            <!-- Spiel-Info -->
+            <div class="card highlight">
+                <h2>Spiel erstellt!</h2>
+                <div class="game-code">
+                    <span class="label">Spiel-Code:</span>
+                    <span id="game-code" class="code">------</span>
+                    <button class="btn btn-small" onclick="copyGameCode()">📋 Kopieren</button>
+                </div>
+                <div class="join-link">
+                    <span class="label">Anmelde-Link:</span>
+                    <input type="text" id="join-link" readonly>
+                    <button class="btn btn-small" onclick="copyJoinLink()">📋 Kopieren</button>
+                </div>
+            </div>
+
+            <!-- Phase-Anzeige -->
+            <div class="card phase-card">
+                <div class="phase-indicator">
+                    <span class="phase-label">Aktuelle Phase:</span>
+                    <span id="current-phase" class="phase-badge">Lobby</span>
+                    <span id="round-number" class="round-badge hidden">Runde 1</span>
+                </div>
+                <div class="phase-controls">
+                    <button id="btn-start-game" class="btn btn-success" onclick="startGame()">
+                        🚀 Spiel starten
+                    </button>
+                    <button id="btn-next-phase" class="btn btn-primary hidden" onclick="nextPhase()">
+                        ⏭️ Nächste Phase
+                    </button>
+                    <button id="btn-send-emails" class="btn btn-secondary" onclick="sendInvites()">
+                        📧 Login-Emails senden
+                    </button>
+                </div>
+            </div>
+
+            <!-- Registrierungen -->
+            <div class="card">
+                <h3>📝 Registrierungen <span id="reg-count">(0)</span></h3>
+                <div id="registrations-list" class="player-list">
+                    <p class="empty-state">Noch keine Anmeldungen. Teile den Anmelde-Link!</p>
+                </div>
+            </div>
+
+            <!-- Aktive Spieler -->
+            <div class="card">
+                <h3>👥 Aktive Spieler <span id="player-count">(0)</span></h3>
+                <div id="players-list" class="player-list">
+                    <p class="empty-state">Spieler erscheinen hier nach dem Login.</p>
+                </div>
+            </div>
+
+            <!-- Abstimmungsergebnisse -->
+            <div id="voting-section" class="card hidden">
+                <h3>🗳️ Abstimmungsergebnisse</h3>
+                <div id="vote-results" class="vote-results">
+                    <p class="empty-state">Noch keine Stimmen abgegeben.</p>
+                </div>
+            </div>
+
+            <!-- Werwolf-Info (Nacht) -->
+            <div id="werewolf-section" class="card hidden">
+                <h3>🌙 Werwolf-Aktivität</h3>
+                <p id="werewolf-victim">Der Werwolf hat noch kein Opfer gewählt...</p>
+            </div>
+
+            <!-- Spiel beenden -->
+            <div class="card danger-zone">
+                <h3>⚠️ Gefahrenzone</h3>
+                <button class="btn btn-danger" onclick="deleteGame()">
+                    🗑️ Spiel löschen & Daten entfernen
+                </button>
+            </div>
+        </section>
+
+        <!-- Game Over -->
+        <section id="gameover-section" class="hidden">
+            <div class="card gameover-card">
+                <h2 id="winner-title">Spiel beendet!</h2>
+                <p id="winner-message"></p>
+                <button class="btn btn-primary" onclick="location.reload()">
+                    🔄 Neues Spiel
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
